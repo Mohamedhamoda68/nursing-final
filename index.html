@@ -64,8 +64,36 @@ body{background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Sego
 .tab{flex:1;text-align:center;padding:9px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:13px;cursor:pointer}
 .tab.on{background:var(--brand);color:#fff;border-color:var(--brand)}
 .hide{display:none}
+
+/* ---- credits ---- */
+.credits{font-family:inherit,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji";position:fixed;inset:0;z-index:80;background:radial-gradient(120% 80% at 50% 20%,#12211c 0%,#0a1310 60%,#070d0b 100%);overflow:hidden;display:block}
+.credits:before{content:'';position:absolute;top:0;left:0;right:0;height:120px;background:linear-gradient(180deg,#0a1310 22%,rgba(10,19,16,0));z-index:2;pointer-events:none}
+.credits:after{content:'';position:absolute;bottom:0;left:0;right:0;height:90px;background:linear-gradient(0deg,#070d0b,rgba(7,13,11,0));z-index:2;pointer-events:none}
+.credits .skip{position:absolute;top:14px;left:14px;z-index:3;background:rgba(255,255,255,.10);color:#f2efe6;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:8px 16px;font-size:13px;font-family:inherit;backdrop-filter:blur(4px)}
+.credits .crawl{position:absolute;left:0;right:0;bottom:0;padding:0 26px 0;animation:crawl 78s cubic-bezier(.25,.05,.4,.95) forwards;will-change:transform}
+.credits .crawl .to{font-size:23px;line-height:1.7;color:var(--gold);font-weight:700;text-align:center;letter-spacing:.02em;margin-bottom:30px}
+.credits .crawl p{font-size:16.5px;line-height:2.15;color:#e9e4d8;margin:0 0 20px;text-align:center}
+.credits .crawl p.big{font-size:20px;margin-bottom:26px;color:#fff;font-weight:700;line-height:1.9}
+.credits .crawl .sign{font-size:19px;color:var(--gold);text-align:center;margin-top:26px;font-weight:700;letter-spacing:.06em;padding-top:18px;border-top:1px solid rgba(203,189,151,.28);max-width:180px;margin-left:auto;margin-right:auto}
+.credits .crawl .end{font-size:18.5px;line-height:1.95;color:#fff;text-align:center;margin-top:26px;font-weight:700}
+@keyframes crawl{from{transform:translateY(100vh)}to{transform:translateY(-105%)}}
 .foot{text-align:center;color:#9aa39f;font-size:11.5px;margin-top:22px}
-</style></head><body><div class="wrap">
+</style></head><body><div id="credits" class="credits">
+  <button class="skip" onclick="closeCredits()">تخطي ›</button>
+  <div class="crawl" id="crawl">
+    <div class="to">إلى أختي العزيزة مريم <span class="hrt" aria-hidden="true" style="display:inline-block;line-height:1"><svg viewBox="0 0 24 24" width="0.95em" height="0.95em" style="vertical-align:-0.12em;fill:#f3e9d2"><path d="M12 21.2s-7.6-4.8-9.7-9.2A5.5 5.5 0 0 1 12 5.6a5.5 5.5 0 0 1 9.7 6.4c-2.1 4.4-9.7 9.2-9.7 9.2z"/></svg></span></div>
+    <p class="big">مريم… قبل ما تفتحي أي حاجة، اقفي ثانية.</p>
+    <p>فاكرة الليالي اللي كنتي بتسهري فيها والكتاب على ركبك، والصباح اللي كنتي بتروحي فيه الامتحان وعينك تعبانة وبرضه بتضحكي؟</p>
+    <p>أنا كنت شايفك. وكنت بفتخر بيكي في كل مرة من غير ما أقول.</p>
+    <p>التعب ده مش هيروح على الفاضي. كل صفحة قريتيها، وكل مرة قلتي «مش قادرة» وكملتي بعدها، بتتحسب.</p>
+    <p>عملتلك الحتة دي عشان تبقى معاكي في آخر ليلة: أسئلة شبه الامتحان، وحكاية تفهّمك، وزتونة تفضل في دماغك.</p>
+    <p>مش عايز منك حاجة غير إنك تدخلي الامتحان واثقة، وتخرجي منه وانتي عارفة إنك عملتي اللي عليكي.</p>
+    <p>ومهما كانت النتيجة… أنا أخوكي، وفخور بيكي، وبحبك.</p>
+    <p class="end">يلا يا مريم… بالتوفيق والنجاح والتفوق إن شاء الله <span class="hrt" aria-hidden="true" style="display:inline-block;line-height:1"><svg viewBox="0 0 24 24" width="0.95em" height="0.95em" style="vertical-align:-0.12em;fill:#f3e9d2"><path d="M12 21.2s-7.6-4.8-9.7-9.2A5.5 5.5 0 0 1 12 5.6a5.5 5.5 0 0 1 9.7 6.4c-2.1 4.4-9.7 9.2-9.7 9.2z"/></svg></span></p>
+    <div class="sign">— أخوكي محمد</div>
+  </div>
+</div>
+<div class="wrap">
 <div class="top"><div class="mark">A II</div><div><h1>Adult Nursing II</h1><p>التدريب على الفاينل العملي</p></div></div>
 <div id="home"></div><div id="quiz" class="hide"></div><div id="result" class="hide"></div><div id="review" class="hide"></div>
 <div class="foot">إعداد وتنسيق: محمد حموده · 01227907756</div>
@@ -108,6 +136,17 @@ function renderHome(){
   </div>
   <div class="card"><div class="sec" style="margin:0 0 6px">ملاحظة</div>
   <div class="src">كل الأسئلة مبنية على محاضرات المادة ونماذج الامتحانات السابقة، وكل سؤال تحته مصدره من المحاضرة. لو ظهرت لك إجابة غير متوقعة، ارجعي للمصدر.</div></div>`;
+}
+function closeCredits(){
+  const c=$('credits');if(!c)return;
+  c.style.transition='opacity .6s ease';c.style.opacity='0';
+  setTimeout(()=>{c.style.display='none'},620);
+  try{localStorage.setItem('an2_credits','1')}catch(e){}
+}
+function playCredits(){
+  const c=$('credits');if(!c)return;
+  c.style.display='block';c.style.opacity='1';
+  const cr=$('crawl');if(cr){cr.style.animation='none';void cr.offsetWidth;cr.style.animation='crawl 78s cubic-bezier(.25,.05,.4,.95) forwards';}
 }
 function openReview(mode){
   home.classList.add('hide');quiz.classList.add('hide');res.classList.add('hide');rev.classList.remove('hide');
@@ -179,4 +218,10 @@ function showList(which,el){
     <div class="why">${q.why}</div><div class="src">المصدر: ${q.src}</div></div>`;}).join(''):`<div class="src">مافيش أسئلة غلط. نتيجة ممتازة.</div>`;
 }
 renderHome();
+(function(){
+  let seen=false;try{seen=localStorage.getItem('an2_credits')==='1'}catch(e){}
+  const cr=$('crawl');
+  if(cr)cr.addEventListener('animationend',closeCredits);
+  if(seen){const c=$('credits');if(c)c.style.display='none';}
+})();
 </script></body></html>
