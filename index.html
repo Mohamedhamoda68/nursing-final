@@ -32,6 +32,12 @@ button{font:inherit}button:focus-visible{outline:3px solid rgba(183,141,72,.65);
 @media(min-width:620px){.exam-grid{grid-template-columns:1fr 1fr}.exam{align-items:flex-start;flex-wrap:wrap}.exam .mid{min-height:55px}.exam-actions{width:100%;justify-content:flex-start;padding-left:56px}.question-card{padding:24px}.stem{font-size:18px}}
 @media(max-width:420px){.wrap{padding-left:12px;padding-right:12px}.top h1{font-size:17px}.hero h2{font-size:20px}.exam{gap:10px;padding:13px}.exam .no{flex-basis:38px;height:38px}.exam-actions{gap:6px}.exam-actions .btn{padding:8px 10px;font-size:11.5px}.qnav{gap:4px}.qjump{border-radius:7px;font-size:10px}.card{padding:15px}.question-card{padding:15px}.opt{padding:11px 10px}.opt .t{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+.dedcard{text-align:center;background:linear-gradient(180deg,#fffdf7,#f7f1e3);border:1px solid rgba(176,141,60,.28);padding:26px 20px 22px}
+.dedcard .dedline{width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,#c8a24a,#e6cf8f);margin:0 auto 16px}
+.dedcard .dedto{font-size:21px;font-weight:800;color:#0b4f3d;letter-spacing:.01em}
+.dedcard .dedfrom{font-size:13.5px;color:#8a7a4e;margin-top:8px}
+.dedcard .dedwish{font-size:15px;color:#4b4433;margin-top:14px;line-height:1.9}
 </style></head><body><div class="wrap">
 <div class="top"><div class="mark">A II</div><div><h1>Adult Nursing II</h1><p>التدريب على الفاينل العملي</p></div></div>
 <main id="home"></main><main id="quiz" class="hide"></main><main id="result" class="hide"></main><main id="review" class="hide"></main>
@@ -72,6 +78,12 @@ function renderHome(){
   const completed=EXAMS.filter(e=>getState(e.id).submitted).length;
   const doneQuestions=EXAMS.reduce((n,e)=>n+countAnswered(getState(e.id).answers),0);
   home.innerHTML=`
+  <section class="card dedcard">
+    <div class="dedline"></div>
+    <div class="dedto">إهداء إلى مريم حموده</div>
+    <div class="dedfrom">من محمد حموده</div>
+    <div class="dedwish">بالتوفيق والنجاح والتفوق إن شاء الله</div>
+  </section>
   <section class="card hero"><div class="eyebrow">ADULT NURSING II · PRACTICAL FINAL</div><h2>مركز التدريب والمراجعة</h2><p>اختبر نفسك، راجع أخطاءك، وتابع تقدمك في كل امتحان.</p>
     <div class="hero-stats"><div class="hero-stat"><b>${EXAMS.length}</b><span>امتحانات</span></div><div class="hero-stat"><b>${totalQuestions}</b><span>سؤال</span></div><div class="hero-stat"><b>${completed}/${EXAMS.length}</b><span>امتحانات مكتملة</span></div></div>
   </section>
