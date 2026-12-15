@@ -1,0 +1,222 @@
+const CANCER_TF=[{"q": "Oncology is the branch of medicine that deals with tumors.", "a": 1, "why": "The lecture defines oncology exactly this way.", "why_ar": "ده تعريف الأونكولوجي في المحاضرة."}, {"q": "A benign tumor invades nearby tissues and metastasizes.", "a": 0, "why": "Benign tumors grow slowly, are well differentiated, and do not invade or metastasize.", "why_ar": "الحميد لا يغزو ولا ينتشر."}, {"q": "In the initiation stage, a mutation activates oncogenes or inactivates tumor suppressor genes.", "a": 1, "why": "Initiation is the DNA mutation step of carcinogenesis.", "why_ar": "البداية هي مرحلة الطفرة."}, {"q": "Promotion is the stage in which abnormal cells spread through the bloodstream.", "a": 0, "why": "That is progression; promotion is rapid division forming a small cluster.", "why_ar": "الانتشار بالدم = progression مش promotion."}, {"q": "A biopsy is the most definitive test for cancer.", "a": 1, "why": "Tissue examined under the microscope confirms whether it is cancerous or benign.", "why_ar": "العينة أدق اختبار."}, {"q": "Tumor grade describes how far the cancer has spread in the body.", "a": 0, "why": "Grade is how aggressive the cells look; stage is the extent of spread.", "why_ar": "الدرجة = الشراسة، المرحلة = الانتشار."}, {"q": "Stage 4 means the cancer has spread to distant organs.", "a": 1, "why": "Stage 4 is metastasis to distant organs or throughout the body.", "why_ar": "المرحلة الرابعة = نقائل بعيدة."}, {"q": "Carcinomas arise from connective tissue such as bone and muscle.", "a": 0, "why": "Carcinomas come from epithelial cells; sarcomas come from connective tissue.", "why_ar": "الظهارية من الظهارة، واللحمية من النسيج الضام."}, {"q": "Carcinomas are the most common type of cancer.", "a": 1, "why": "The lecture states carcinomas are the most common type.", "why_ar": "الأكثر شيوعًا."}, {"q": "Asbestos and tobacco smoke are chemical carcinogens.", "a": 1, "why": "Both are listed under chemical carcinogens, with alcohol and arsenic.", "why_ar": "مواد كيميائية مسرطنة."}, {"q": "Ultraviolet radiation is a biological carcinogen.", "a": 0, "why": "UV radiation is a physical carcinogen, with ionizing radiation.", "why_ar": "UV فيزيائية مش بيولوجية."}, {"q": "Long-term use of estrogen is associated with breast, uterine and ovarian cancer.", "a": 1, "why": "Estrogen is linked to breast, uterus, ovaries, cervix and vagina.", "why_ar": "الاستروجين مرتبط بالثدي والرحم والمبايض."}, {"q": "A high-fat, low-fiber diet is linked to colon cancer.", "a": 1, "why": "The lecture links this diet pattern to colon cancer.", "why_ar": "دهون عالية وألياف قليلة → قولون."}, {"q": "External radiation therapy makes the patient a radiation risk to other people.", "a": 0, "why": "External radiation poses no risk to other people; internal implants do.", "why_ar": "الخارجي لا يضر الآخرين."}, {"q": "Patients receiving external radiation should avoid soap, deodorant, lotion and talcum on the treated skin.", "a": 1, "why": "Only water on the marked skin, and no products during treatment.", "why_ar": "ماء بس وممنوع المنتجات."}, {"q": "Chemotherapy destroys cancer cells without affecting normal tissue.", "a": 0, "why": "Normal tissue is also affected, which is why side effects occur.", "why_ar": "بيأثر على الأنسجة الطبيعية كمان."}, {"q": "With a temporary implant, visits are limited to 10-30 minutes and visitors sit at least 6 feet away.", "a": 1, "why": "These are the internal radiation precautions.", "why_ar": "احتياطات الإشعاع الداخلي."}, {"q": "Autologous bone marrow transplant uses marrow from an identical twin.", "a": 0, "why": "That is syngeneic; autologous marrow comes from the patient in remission.", "why_ar": "المتماثل من التوأم، والذاتي من المريض."}, {"q": "The donor marrow is usually infused 48-72 hours after the last dose of radiation or chemotherapy.", "a": 1, "why": "This timing is stated in the lecture.", "why_ar": "التوقيت في المحاضرة."}, {"q": "Graft-versus-host disease means the recipient's body rejects the graft.", "a": 0, "why": "In GVHD, immune cells in the graft attack the recipient's tissues.", "why_ar": "الخلايا المناعية في الطعم هي اللي تهاجم."}];
+const CANCER_MCQ=[{"q": "Which term describes an abnormal proliferation of cells that forms a mass?", "o": ["Oncology", "Neoplasm (tumor)", "Metastasis", "Anaplasia"], "k": 1, "why": "A neoplasm is an abnormal proliferation of cells forming a mass of abnormal cells.", "why_ar": "الورم = تكاثر غير طبيعي بيكوّن كتلة."}, {"q": "Which stage of cancer development involves activation of oncogenes?", "o": ["Promotion", "Progression", "Initiation", "Differentiation"], "k": 2, "why": "Initiation is the DNA mutation that activates oncogenes or inactivates tumor suppressor genes.", "why_ar": "البداية = طفرة وتنشيط جينات ورمية."}, {"q": "During which stage do abnormal cells invade tissue and spread through blood or lymph?", "o": ["Initiation", "Promotion", "Progression", "Regression"], "k": 2, "why": "Progression forms a tumor that invades and spreads via bloodstream or lymphatics.", "why_ar": "التطور هو اللي بيغزو وينتشر."}, {"q": "Which test is the most definitive for cancer?", "o": ["CT scan", "Tumor markers", "Biopsy", "Endoscopy"], "k": 2, "why": "A biopsy examines tissue under the microscope and confirms whether it is cancerous.", "why_ar": "العينة أدق اختبار."}, {"q": "What does tumor grade describe?", "o": ["How far the cancer has spread", "How aggressive the cells look under the microscope", "Tumor size in centimeters", "The organ of origin"], "k": 1, "why": "Grade describes differentiation: G1 well differentiated to G4 undifferentiated.", "why_ar": "الدرجة = شكل الخلايا وشراستها."}, {"q": "In TNM staging, what does N stand for?", "o": ["Necrosis", "Nodes", "Neoplasm", "Normal tissue"], "k": 1, "why": "TNM = Tumor, Nodes, Metastasis.", "why_ar": "N = العقد اللمفاوية."}, {"q": "Which tumor type arises from epithelial cells?", "o": ["Sarcoma", "Carcinoma", "Lymphoma", "CNS tumor"], "k": 1, "why": "Carcinomas arise from epithelium: breast, lung, colon and skin.", "why_ar": "الظهارية من الظهارة."}, {"q": "Osteosarcoma and leiomyosarcoma are examples of:", "o": ["Carcinomas", "Sarcomas", "Hematologic tumors", "CNS tumors"], "k": 1, "why": "Sarcomas arise from connective tissue: bone, cartilage, muscle, fat, blood vessels.", "why_ar": "اللحمية من النسيج الضام."}, {"q": "Which of the following is a physical carcinogen?", "o": ["Asbestos", "Arsenic", "Ionizing radiation", "Hepatitis virus"], "k": 2, "why": "Physical carcinogens are ultraviolet and ionizing radiation.", "why_ar": "الفيزيائية: UV والأشعة المؤينة."}, {"q": "Which diet pattern is linked to colon cancer?", "o": ["High fiber, low fat", "High fat, low fiber", "High vitamin A", "Low protein"], "k": 1, "why": "High-fat, low-fiber diets are linked to colon cancer.", "why_ar": "دهون عالية وألياف قليلة."}, {"q": "Which food type is linked to esophageal and stomach cancer?", "o": ["Fresh fruit", "Pickled and smoked food", "High-fiber grains", "Low-fat dairy"], "k": 1, "why": "Large amounts of pickled and smoked food are linked to esophageal and stomach cancer.", "why_ar": "المخلل والمدخن."}, {"q": "Low intake of which vitamins is linked to lung, esophageal, cervical and breast cancer?", "o": ["B12, D and K", "A, C and E", "B6 and folate", "Iron and zinc"], "k": 1, "why": "A diet low in vitamins A, C and E is associated with these cancers.", "why_ar": "فيتامين A وC وE."}, {"q": "In the CAUTION mnemonic, U stands for:", "o": ["Ulcer that has healed", "Unusual bleeding or discharge", "Urinary retention", "Unusual weight gain"], "k": 1, "why": "U = unusual bleeding or discharge.", "why_ar": "نزيف أو إفراز غير طبيعي."}, {"q": "Long-term estrogen use is associated with which cancers?", "o": ["Prostate and bladder", "Breast and uterus", "Lung and larynx", "Bone and cartilage"], "k": 1, "why": "Estrogen is linked to breast, uterus, ovaries, cervix and vagina.", "why_ar": "الثدي والرحم والمبايض."}, {"q": "Which goal of treatment relieves symptoms without eradicating the disease?", "o": ["Cure", "Control", "Palliation", "Prophylaxis"], "k": 2, "why": "Palliation is relief of symptoms associated with the disease.", "why_ar": "التلطيف = تخفيف الأعراض."}, {"q": "Which surgery removes tissue likely to become cancer before cancer appears?", "o": ["Diagnostic surgery", "Palliative surgery", "Prophylactic surgery", "Reconstructive surgery"], "k": 2, "why": "Prophylactic surgery removes vital tissues or organs likely to develop cancer.", "why_ar": "الوقائية بتشيل نسيج معرّض للسرطان."}, {"q": "Which is a complication of cancer surgery?", "o": ["Lymphedema", "Radiation cachexia", "Alopecia", "Graft-versus-host disease"], "k": 0, "why": "Surgical complications are lymphedema, hematoma formation and infection.", "why_ar": "مضاعفات الجراحة: وذمة لمفاوية وتجمع دموي وعدوى."}, {"q": "External radiation therapy is:", "o": ["Painful and lasts an hour", "Painless and usually lasts a few minutes", "Always a permanent implant", "Given only by injection"], "k": 1, "why": "Radiation treatments are painless and usually last a few minutes.", "why_ar": "غير مؤلم وبياخد دقائق."}, {"q": "Which is a systemic effect of radiation?", "o": ["Erythema", "Radiation cachexia", "Dermal fibrosis", "Osteitis"], "k": 1, "why": "Systemic effects include radiation sickness, cachexia and blood cell shortages; the others are local.", "why_ar": "الكاشيكسيا تأثير عام."}, {"q": "When caring for a patient with a sealed radiation implant, the nurse should:", "o": ["Stay within 1 meter as long as needed", "Limit time within 1 meter (3 feet) to essential care only", "Discard dressings immediately", "Handle a dislodged source with bare hands"], "k": 1, "why": "Do not remain within 1 meter (3 feet) longer than required for essential care.", "why_ar": "متر واحد بس للضروري."}, {"q": "Visitors of a patient with internal radiation should:", "o": ["Sit next to the patient", "Sit at least 6 feet away, with visits of 10-30 minutes", "Share the patient's toilet", "Bring the patient's linens home"], "k": 1, "why": "Visits are limited to 10-30 minutes and visitors sit at least 6 feet away.", "why_ar": "6 أقدام و10-30 دقيقة."}, {"q": "Which teaching applies to a patient receiving external radiation?", "o": ["Wash the area with soap twice daily", "Apply lotion to soothe the skin", "Use water only on the marked skin and no deodorant, lotion or talc", "Apply heat to the treated area"], "k": 2, "why": "Only water on the marked skin; no deodorant, lotion, perfume or talc during treatment.", "why_ar": "ماء بس وممنوع المنتجات."}, {"q": "Chemotherapy works by:", "o": ["Interfering with the cancer cell's ability to grow or reproduce", "Killing only cells in the blood", "Preventing metastasis only", "Blocking hormones only"], "k": 0, "why": "Chemotherapy interferes with the cancer cell's ability to grow or reproduce.", "why_ar": "بيعطّل النمو والانقسام."}, {"q": "Which chemotherapy side effect raises the risk of bleeding?", "o": ["Alopecia", "Bone marrow suppression with low platelets", "Mouth sores", "Nausea"], "k": 1, "why": "Low platelets from bone marrow suppression raise the risk of bleeding.", "why_ar": "نقص الصفيحات → نزيف."}, {"q": "What is the first action when chemotherapy extravasation is suspected?", "o": ["Apply a warm compress immediately", "Stop the infusion", "Inject the antidote intramuscularly", "Remove the IV catheter at once"], "k": 1, "why": "First stop the infusion, then disconnect and aspirate residual drug.", "why_ar": "أول خطوة: أوقف الحقن."}];
+const STORAGE_KEY='adult_nursing_ii_progress_v2';
+const LEGACY_KEY='an2_progress_v1';
+function readStore(){
+  try{
+    const current=localStorage.getItem(STORAGE_KEY);
+    if(current){const parsed=JSON.parse(current);return parsed&&typeof parsed==='object'?parsed:{}}
+    const old=localStorage.getItem(LEGACY_KEY);
+    if(old){const parsed=JSON.parse(old);if(parsed&&typeof parsed==='object'){localStorage.setItem(STORAGE_KEY,JSON.stringify(parsed));return parsed}}
+  }catch(err){console.warn('Local progress could not be read:',err)}
+  return {};
+}
+let store=readStore();
+let storageAvailable=true;
+function save(){
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(store));storageAvailable=true;return true}
+  catch(err){storageAvailable=false;console.warn('Local progress could not be saved:',err);return false}
+}
+let cur=null,idx=0,answers={},currentMode='resume';
+const $=id=>document.getElementById(id);
+const home=$('home'),quiz=$('quiz'),res=$('result'),rev=$('review');
+const LETTERS=['A','B','C','D'];
+const countAnswered=o=>Object.keys(o||{}).length;
+const getState=id=>store[id]&&typeof store[id]==='object'?store[id]:{};
+const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+function typeLabel(q,i){return q.type==='tf'?(['T','F'][i]||String(i+1)):LETTERS[i]||String(i+1)}
+function showChooser(){
+  cur=null;setView('chooser');setTop('chooser');
+  const c=document.getElementById('chooser');
+  c.innerHTML=`<div class="chhero"><div class="cheyebrow">ADULT NURSING · STUDY APP</div><h2>اختاري المادة</h2><p>كل مادة لوحدها: المراجعة والتدريب في مكان منظم.</p></div>
+  <button class="appcard" onclick="chooseApp('adult')"><span class="appmono">A II</span><span class="appmid"><b>Adult Nursing</b><small>Adult Nursing II · الفاينل العملي</small><em>5 امتحانات · 250 سؤال · الحكاية والزيتونة والأرقام</em></span><span class="appchev">›</span></button>
+  <button class="appcard alt" onclick="chooseApp('cancer')"><span class="appmono">C</span><span class="appmid"><b>Cancer</b><small>Oncology Nursing Management</small><em>النقاط · 20 True/False · 25 MCQ</em></span><span class="appchev">›</span></button>
+`;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function chooseApp(m){if(m==='cancer'){setTop('cancer');openCancer('points')}else{setTop('adult');renderHome()}}
+function setTop(mode){
+  const t=document.getElementById('topbar');if(!t)return;
+  if(mode==='chooser'){t.innerHTML=`<div class="mark">A II</div><div><h1>مريم حموده</h1><p>التطبيق العملي — اختاري المادة</p></div>`;return}
+  if(mode==='cancer'){t.innerHTML=`<div class="mark">C</div><div><h1>Cancer</h1><p>Oncology Nursing Management</p></div>`;return}
+  t.innerHTML=`<div class="mark">A II</div><div><h1>Adult Nursing II</h1><p>التدريب على الفاينل العملي</p></div><button class="btn ghost small topback" onclick="showChooser()">← المواد</button>`;
+}
+function setView(view){const ch=document.getElementById('chooser');if(ch)ch.classList.toggle('hide',view!=='chooser');home.classList.toggle('hide',view!=='home');quiz.classList.toggle('hide',view!=='quiz');res.classList.toggle('hide',view!=='result');rev.classList.toggle('hide',view!=='review')}
+function renderHome(){
+  cur=null;setView('home');
+  const totalQuestions=EXAMS.reduce((n,e)=>n+e.qs.length,0);
+  const completed=EXAMS.filter(e=>getState(e.id).submitted).length;
+  const doneQuestions=EXAMS.reduce((n,e)=>n+countAnswered(getState(e.id).answers),0);
+  home.innerHTML=`
+  <section class="card dedcard">
+    <div class="dedline"></div>
+    <div class="dedto">إهداء إلى مريم حموده</div>
+    <div class="dedfrom">من محمد حموده</div>
+    <div class="dedwish">بالتوفيق والنجاح والتفوق إن شاء الله</div>
+  </section>
+  <section class="card hero"><div class="eyebrow">ADULT NURSING II · PRACTICAL FINAL</div><h2>مركز التدريب والمراجعة</h2><p>اختبر نفسك، راجع أخطاءك، وتابع تقدمك في كل امتحان.</p>
+    <div class="hero-stats"><div class="hero-stat"><b>${EXAMS.length}</b><span>امتحانات</span></div><div class="hero-stat"><b>${totalQuestions}</b><span>سؤال</span></div><div class="hero-stat"><b>${completed}/${EXAMS.length}</b><span>امتحانات مكتملة</span></div></div>
+  </section>
+  <div class="sec">اختر الامتحان</div>
+  <div class="exam-grid">${EXAMS.map(e=>{
+    const st=getState(e.id),m=e.qs.filter(q=>q.type==='mcq').length,t=e.qs.length-m,answered=countAnswered(st.answers);
+    const status=st.submitted?`<span class="done">آخر نتيجة: ${Number(st.score)||0}/${e.qs.length}</span>`:answered?`<span class="chip">تمت إجابة ${answered}/${e.qs.length}</span>`:`<span class="chip">لم يبدأ بعد</span>`;
+    const primary=st.submitted?`<button class="btn small" onclick="showSavedResult(${e.id})">النتيجة السابقة</button>`:`<button class="btn small" onclick="start(${e.id},'resume')">${answered?'استكمال':'ابدأ الامتحان'}</button>`;
+    const secondary=st.submitted?`<button class="btn ghost small" onclick="start(${e.id},'new')">إعادة المحاولة</button>`:answered?`<button class="btn ghost small" onclick="start(${e.id},'new')">بدء من جديد</button>`:'';
+    return `<article class="card exam"><div class="no">${e.id}</div><div class="mid"><b>${escapeHtml(e.title)} <span class="chip">${escapeHtml(e.level)}</span></b><small>${e.qs.length} سؤال · ${m} اختيار من متعدد · ${t} صح/خطأ</small><small>${status}</small></div><div class="exam-actions">${primary}${secondary}</div></article>`;
+  }).join('')}</div>
+  <div class="sec">المراجعة السريعة</div>
+  <div class="card"><div class="toolbar"><button class="btn" style="flex:1" onclick="openReview('story')">الحكاية</button><button class="btn ghost" style="flex:1" onclick="openReview('quick')">الزيتونة</button><button class="btn ghost" style="flex:1" onclick="openReview('nums')">الأرقام</button></div><div class="src">شرح مرتب للموضوعات، ثم مفاتيح تمييز، ثم كل الأرقام والعلامات وبلوكات «الفرق بينهم» في مكان واحد.</div></div>
+  <div class="sec">حفظ تقدمك</div>
+  <div class="card"><div class="toolbar"><button class="btn soft" onclick="exportProgress()">تصدير نسخة احتياطية</button><button class="btn ghost" onclick="document.getElementById('importFile').click()">استيراد نسخة</button><button class="btn danger" onclick="clearProgress()">مسح التقدم</button><input id="importFile" type="file" accept="application/json,.json" class="hide" onchange="importProgress(this)"></div>
+    <div class="notice">التقدم محفوظ على هذا الجهاز والمتصفح. استخدم النسخة الاحتياطية قبل مسح بيانات المتصفح أو الانتقال لجهاز آخر.</div>
+    ${storageAvailable?'':'<div class="notice" style="color:#a93732">تعذر حفظ التقدم محليًا. افتح الملف في متصفح يسمح بالتخزين المحلي.</div>'}
+  </div>
+`;
+}
+function openReview(mode){
+  setView('review');
+  const M=mode||'story';
+  const T=(m,label)=>`<button class="tab ${M===m?'on':''}" onclick="openReview('${m}')">${label}</button>`;
+  const titles={story:'الحكاية',quick:'الزيتونة',nums:'الأرقام والعلامات'};
+  let body='';
+  if(M==='nums'){
+    body=`<div class="rlead"><b>Numbers &amp; Landmarks</b> — كل الأرقام والعلامات من المواضيع السبعة في مكان واحد: الرقم، بيستخدم في إيه، والموضوع بتاعه.</div>
+    <div class="sec">Numbers by topic · أرقام حسب الموضوع</div>
+    ${NUMS.map((r,i)=>`<section class="rcard"><div class="rhead" role="button" tabindex="0" onclick="toggleNum(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleNum(${i})}"><div class="rnum">${i+1}</div><div class="rmid"><b dir="ltr">${escapeHtml(r.t)}</b><small dir="rtl">${escapeHtml(r.t_ar)}</small></div><span class="chip">${r.rows.length} أرقام</span></div>
+      <div id="tn${i}" class="hide rbody">${r.rows.map(x=>`<div class="nrow"><div class="nval" dir="ltr">${escapeHtml(x.v)}</div><div class="ntxt"><div class="en" dir="ltr">${escapeHtml(x.en)}</div><div class="arh" dir="rtl">${escapeHtml(x.ar)}</div></div></div>`).join('')}</div></section>`).join('')}
+    <div class="sec">Landmarks &amp; directions · العلامات والاتجاهات</div>
+    <section class="rcard"><div class="rbody" style="padding-top:14px">${LAND.map(x=>`<div class="nrow"><div class="nval" dir="ltr">${escapeHtml(x.name)}</div><div class="ntxt"><div class="en" dir="ltr">${escapeHtml(x.en)}</div><div class="arh" dir="rtl">${escapeHtml(x.ar)}</div></div></div>`).join('')}</div></section>
+    <div class="sec">Don't mix these up · الفرق بينهم</div>
+    ${COMP.map(c=>`<section class="rcard"><div class="chead"><b dir="ltr">${escapeHtml(c.t)}</b><small dir="rtl">${escapeHtml(c.t_ar)}</small></div><div class="cbody"><div class="cbox a"><span class="ctag">${escapeHtml(c.a.h)}</span><ul dir="ltr">${c.a.pts.map(p=>`<li>${escapeHtml(p)}</li>`).join('')}</ul></div><div class="carrow">VS</div><div class="cbox b"><span class="ctag">${escapeHtml(c.b.h)}</span><ul dir="ltr">${c.b.pts.map(p=>`<li>${escapeHtml(p)}</li>`).join('')}</ul></div><div class="arh" dir="rtl">${escapeHtml(c.ar)}</div></div></section>`).join('')}`;
+  } else {
+    const isStory=M==='story';
+    body=`<div class="rlead">${isStory?'<b>The Story</b> — كل موضوع كقصة بالترتيب، مع توضيح ما قد يحدث عند الخطأ.':'<b>The Olive</b> — مفاتيح التفرقة والأرقام المهمة بصيغة IF → THEN.'}</div>
+    ${REVIEW.map((r,i)=>`<section class="rcard"><div class="rhead" role="button" tabindex="0" onclick="toggleTopic(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleTopic(${i})}"><div class="rnum">${i+1}</div><div class="rmid"><b dir="ltr">${escapeHtml(r.t)}</b><small dir="rtl">${escapeHtml(r.t_ar)}</small></div><span class="chip">${isStory?r.story.length+' خطوات':r.quick.length+' مفاتيح'}</span></div>
+      <div id="tp${i}" class="hide rbody">${isStory?r.story.map((x,j)=>`<div class="step"><div class="snum">${j+1}</div><div class="stxt"><div class="en" dir="ltr">${x.en}</div><div class="arh" dir="rtl">${x.ar}</div></div></div>`).join(''):r.quick.map(x=>`<div class="key"><div class="kif"><span class="klab">IF</span><span class="ktx" dir="ltr">${x['if']}</span></div><div class="karrow">↓</div><div class="kthen"><span class="klab2">THEN</span><span class="ktx" dir="ltr">${x.then}</span></div><div class="kar" dir="rtl">${x.ar}</div></div>`).join('')}</div></section>`).join('')}`;
+  }
+  rev.innerHTML=`<div class="hdr"><div class="row"><span class="rt">${titles[M]}</span><button class="btn ghost small" onclick="renderHome()">الرئيسية</button></div></div>
+  ${revTabs(M)}
+  ${body}
+  <div class="foot">Adult Nursing II · Practical Final Review</div>`;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleNum(i){const el=$('tn'+i);if(el)el.classList.toggle('hide')}
+function revTabs(active){
+  const T=(m,label,fn)=>`<button class="tab ${active===m?'on':''}" onclick="${fn}">${label}</button>`;
+  return `<div class="tabs">${T('story','الحكاية',"openReview('story')")}${T('quick','الزيتونة',"openReview('quick')")}${T('nums','الأرقام',"openReview('nums')")}</div>`;
+}
+function openCancer(part){
+  setView('review');
+  const P=part||'points';
+  const sub=(p,l)=>`<button class="subchip ${P===p?'on':''}" onclick="openCancer('${p}')">${l}</button>`;
+  let body='';
+  if(P==='points'){
+    body=`<div class="rlead"><b>Oncology Nursing Management</b> — أهم نقاط المحاضرة مرتبة زي ما الدكتور قالت، إنجليزي أساس وعربي سطر توضيحي تحته.</div>
+    ${CANCER_POINTS.map((g,i)=>`<section class="rcard"><div class="rhead" role="button" tabindex="0" onclick="togglePoint(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePoint(${i})}"><div class="rnum">${i+1}</div><div class="rmid"><b dir="ltr">${escapeHtml(g.g)}</b><small dir="rtl">${escapeHtml(g.g_ar)}</small></div><span class="chip">${g.items.length}</span></div>
+      <div id="cp${i}" class="hide rbody">${g.items.map(x=>`<div class="brow"><span class="bdot"></span><div class="btext"><div class="en" dir="ltr">${escapeHtml(x.en)}</div><div class="arh" dir="rtl">${escapeHtml(x.ar)}</div></div></div>`).join('')}</div></section>`).join('')}`;
+  } else if(P==='tf'){
+    body=`<div class="rlead"><b>True / False</b> — ${CANCER_TF.length} سؤال. اضغطي على السؤال يظهر الجواب والشرح.</div>
+    ${CANCER_TF.map((x,i)=>`<section class="rcard qcard"><div class="qbody" role="button" tabindex="0" onclick="revealTF(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();revealTF(${i})}"><div class="qtext" dir="ltr"><span class="qnum">${i+1}</span>${escapeHtml(x.q)}</div>
+      <div id="tfa${i}" class="hide"><div class="ansline"><span class="abadge ${x.a?'t':'f'}">${x.a?'TRUE':'FALSE'}</span></div><div class="en" dir="ltr">${escapeHtml(x.why)}</div><div class="arh" dir="rtl">${escapeHtml(x.why_ar)}</div></div>
+      <div id="tfh${i}" class="hintline">اضغطي لعرض الإجابة</div></div></section>`).join('')}`;
+  } else {
+    body=`<div class="rlead"><b>MCQ</b> — ${CANCER_MCQ.length} سؤال بـ4 اختيارات. اضغطي على الاختيار يظهر الصح والشرح.</div>
+    ${CANCER_MCQ.map((x,i)=>`<section class="rcard qcard"><div class="qbody"><div class="qtext" dir="ltr"><span class="qnum">${i+1}</span>${escapeHtml(x.q)}</div>
+      ${x.o.map((o,j)=>`<button class="opt" id="op${i}_${j}" onclick="pickMCQ(${i},${j})"><span class="okey">${'ABCD'[j]}</span><span dir="ltr">${escapeHtml(o)}</span></button>`).join('')}
+      <div id="mca${i}" class="hide"><div class="en" dir="ltr">${escapeHtml(x.why)}</div><div class="arh" dir="rtl">${escapeHtml(x.why_ar)}</div></div></div></section>`).join('')}`;
+  }
+  rev.innerHTML=`<div class="hdr"><div class="row"><span class="rt">Cancer · Oncology</span><button class="btn ghost small" onclick="showChooser()">← المواد</button></div></div>
+  <div class="subchips">${sub('points','النقاط')}${sub('tf','True / False')}${sub('mcq','MCQ')}</div>
+  ${body}
+  <div class="foot">Cancer · Oncology Nursing Management</div>`;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function togglePoint(i){const el=$('cp'+i);if(el)el.classList.toggle('hide')}
+function revealTF(i){const a=$('tfa'+i);if(!a)return;a.classList.toggle('hide');const h=$('tfh'+i);if(h)h.style.display=a.classList.contains('hide')?'block':'none'}
+function pickMCQ(i,j){const box=$('mca'+i);if(box)box.classList.remove('hide');
+  for(let k=0;k<4;k++){const b=$('op'+i+'_'+k);if(!b)continue;b.disabled=true;if(k===CANCER_MCQ[i].k)b.classList.add('ok');else if(k===j)b.classList.add('no')}}
+
+function toggleTopic(i){const el=$('tp'+i);if(el)el.classList.toggle('hide')}
+function start(id,mode='resume'){
+  cur=EXAMS.find(e=>e.id===id);if(!cur)return;
+  const st=getState(id);currentMode=mode;
+  if(mode==='new'){
+    answers={};idx=0;
+    store[id]={...st,answers:{},idx:0,submitted:false,score:null};
+    save();
+  }else{
+    answers={...(st.answers||{})};idx=Math.max(0,Math.min(Number(st.idx)||0,cur.qs.length-1));
+    if(st.submitted){answers={};idx=0;store[id]={...st,answers:{},idx:0,submitted:false,score:null};save()}
+  }
+  setView('quiz');renderQ();window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderQ(){
+  if(!cur)return;const q=cur.qs[idx],sel=answers[q.id],answered=countAnswered(answers),percent=Math.round(answered/cur.qs.length*100);
+  quiz.innerHTML=`<div class="hdr"><div class="row"><span>${escapeHtml(cur.title)} · ${escapeHtml(cur.level)}</span><button class="btn ghost small" onclick="exitQuiz()">حفظ وخروج</button></div><div class="pbar"><i style="width:${percent}%"></i></div><div class="progress-meta"><span>الإجابات: ${answered} من ${cur.qs.length}</span><span>${percent}%</span></div></div>
+  <section class="card question-card"><div class="question-top"><span class="chip">${escapeHtml(q.topic)}</span><span>السؤال ${idx+1} / ${cur.qs.length}</span></div><div class="stem">${q.stem}</div>
+  ${q.options.map((o,i)=>`<button type="button" class="opt ${sel===i?'sel':''}" aria-pressed="${sel===i}" onclick="pick(${i})"><span class="k">${typeLabel(q,i)}</span><span class="t">${o}</span></button>`).join('')}
+  <div class="nav"><button class="btn ghost" onclick="prev()" ${idx===0?'disabled':''}>السابق</button><span class="sp"></span>${idx===cur.qs.length-1?'<button class="btn" onclick="askSubmit()">تسليم الامتحان</button>':'<button class="btn" onclick="next()">التالي</button>'}</div>
+  <div class="qnav-label">التنقل السريع بين الأسئلة — الأخضر تمت إجابته</div><div class="qnav">${cur.qs.map((x,i)=>`<button type="button" class="qjump ${answers[x.id]!==undefined?'answered':''} ${i===idx?'current':''}" aria-label="السؤال ${i+1}" aria-current="${i===idx?'step':'false'}" onclick="goTo(${i})">${i+1}</button>`).join('')}</div>
+  </section>`;
+}
+function pick(i){if(!cur)return;answers[cur.qs[idx].id]=i;persist();renderQ()}
+function goTo(i){if(i>=0&&i<cur.qs.length){idx=i;persist();renderQ();window.scrollTo({top:0,behavior:'smooth'})}}
+function next(){goTo(Math.min(idx+1,cur.qs.length-1))}
+function prev(){goTo(Math.max(idx-1,0))}
+function persist(){if(!cur)return;store[cur.id]={...getState(cur.id),answers:{...answers},idx,submitted:false};save()}
+function exitQuiz(){persist();renderHome()}
+function askSubmit(){const left=cur.qs.length-countAnswered(answers);const msg=left?`متبقي ${left} سؤال دون إجابة. هل تريد التسليم الآن واحتسابها دون إجابة؟`:'هل تريد تسليم الامتحان وعرض النتيجة؟';if(confirm(msg))finish()}
+function finish(){
+  const qs=cur.qs;let ok=0;const byTopic={};
+  qs.forEach(q=>{const right=answers[q.id]===q.answer;if(right)ok++;byTopic[q.topic]=byTopic[q.topic]||{r:0,t:0};byTopic[q.topic].t++;if(right)byTopic[q.topic].r++});
+  const pct=Math.round(ok/qs.length*100),wrong=qs.filter(q=>answers[q.id]!==q.answer);
+  const prev=getState(cur.id),attempt={date:new Date().toISOString(),score:ok,total:qs.length,answers:{...answers}};
+  const history=[...(prev.history||[]),attempt].slice(-20);
+  store[cur.id]={...prev,answers:{...answers},idx,submitted:true,score:ok,history};save();
+  renderResult(cur.id,attempt,byTopic,wrong);
+}
+function showSavedResult(id){
+  const e=EXAMS.find(x=>x.id===id),st=getState(id);if(!e||!st.submitted)return;
+  cur=e;answers={...(st.answers||{})};idx=Number(st.idx)||0;
+  const byTopic={};e.qs.forEach(q=>{byTopic[q.topic]=byTopic[q.topic]||{r:0,t:0};byTopic[q.topic].t++;if(answers[q.id]===q.answer)byTopic[q.topic].r++});
+  const attempt={date:null,score:Number(st.score)||0,total:e.qs.length,answers:{...answers}};
+  renderResult(id,attempt,byTopic,e.qs.filter(q=>answers[q.id]!==q.answer));
+}
+function renderResult(id,attempt,byTopic,wrong){
+  cur=EXAMS.find(x=>x.id===id);answers={...(attempt.answers||{})};const qs=cur.qs,ok=attempt.score,pct=Math.round(ok/qs.length*100),attempts=(getState(id).history||[]).length;
+  setView('result');
+  res.innerHTML=`<section class="card"><div class="result-hero"><div class="scsub">${escapeHtml(cur.title)} · ${escapeHtml(cur.level)}</div><div class="score">${ok} / ${qs.length}</div><div class="scsub">${pct}% · ${wrong.length} سؤال للمراجعة · ${countAnswered(answers)} تمت الإجابة</div></div>
+  <div class="topics">${Object.keys(byTopic).map(k=>`<div><span>${escapeHtml(k)}</span><span dir="ltr">${byTopic[k].r} / ${byTopic[k].t}</span></div>`).join('')}</div>
+  <div class="nav"><button class="btn ghost" onclick="renderHome()">الرئيسية</button><span class="sp"></span><button class="btn" onclick="start(${cur.id},'new')">محاولة جديدة</button></div>
+  <div class="src">عدد المحاولات المسجلة: ${attempts}</div></section>
+  <section class="card"><div class="tabs" id="resultTabs"><button class="tab on" onclick="showList('wrong',this)">الأخطاء والفراغات (${wrong.length})</button><button class="tab" onclick="showList('all',this)">كل الأسئلة (${qs.length})</button></div><div id="list"></div></section>`;
+  window._resultQs=qs;window._resultWrong=wrong;showList('wrong',res.querySelector('.tab'));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function showList(which,el){
+  const tabs=$('resultTabs');if(tabs)tabs.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));if(el)el.classList.add('on');
+  const list=which==='wrong'?window._resultWrong:window._resultQs;if(!list||!$('list'))return;
+  $('list').innerHTML=list.length?list.map(q=>{
+    const a=answers[q.id],right=a===q.answer,correctLabel=typeLabel(q,q.answer),userLabel=a===undefined?'بدون إجابة':typeLabel(q,a);
+    return `<div class="rev"><div class="rmeta"><span>سؤال ${q.id} · ${escapeHtml(q.topic)}</span><span class="${right?'ok':'no'}">${a===undefined?'بدون إجابة':right?'صحيح':'غير صحيح'}</span></div>
+    <div class="stem">${q.stem}</div>
+    ${!right?`<div class="src">إجابتك:</div><div class="wrongp"><b>${userLabel}.</b> ${a===undefined?'لم يتم اختيار إجابة':q.options[a]}</div>`:''}
+    <div class="src">الإجابة الصحيحة:</div><div class="ansbox"><b>${correctLabel}.</b> ${q.options[q.answer]}</div>
+    <div class="why">${q.why}</div>${q.src?`<div class="src">${escapeHtml(q.src)}</div>`:''}</div>`;
+  }).join(''):'<div class="empty">لا توجد أخطاء أو أسئلة متروكة في هذه المحاولة. أحسنت.</div>';
+}
+function exportProgress(){
+  const payload={app:'Adult Nursing II',version:2,exportedAt:new Date().toISOString(),progress:store};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='adult-nursing-ii-progress-backup.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+function importProgress(input){
+  const file=input.files&&input.files[0];if(!file)return;const reader=new FileReader();
+  reader.onload=()=>{try{const data=JSON.parse(reader.result),incoming=data.progress||data;if(!incoming||typeof incoming!=='object')throw new Error('invalid');if(!confirm('سيتم دمج بيانات النسخة الاحتياطية مع التقدم الحالي. هل تريد المتابعة؟'))return;store={...store,...incoming};save();alert('تم استيراد التقدم.');renderHome()}catch(err){alert('ملف النسخة الاحتياطية غير صالح.')}finally{input.value=''}};
+  reader.onerror=()=>alert('تعذر قراءة الملف.');reader.readAsText(file);
+}
+function clearProgress(){if(!confirm('سيتم مسح تقدم الامتحانات والمحاولات المحفوظة على هذا الجهاز فقط. هل أنت متأكد؟'))return;store={};save();renderHome()}
+showChooser();
+
+</script></body></html>
