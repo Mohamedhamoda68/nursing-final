@@ -78,9 +78,28 @@ button{font:inherit}button:focus-visible{outline:3px solid rgba(183,141,72,.65);
 .opt.ok .okey{background:var(--success);color:#fff}
 .opt.no{border-color:var(--danger);background:var(--danger-soft)}
 .opt.no .okey{background:var(--danger);color:#fff}
+
+.chhero{margin:6px 4px 18px}
+.cheyebrow{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--brand);margin-bottom:8px}
+.chhero h2{margin:0 0 7px;font-size:24px;color:var(--ink)}
+.chhero p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.8}
+.appcard{display:flex;align-items:center;gap:14px;width:100%;text-align:right;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 16px;margin-bottom:13px;font-family:inherit;cursor:pointer;box-shadow:0 2px 12px rgba(20,45,36,.05);transition:transform .12s,box-shadow .12s}
+.appcard:active{transform:scale(.99)}
+.appcard.alt{background:linear-gradient(180deg,#fff,#fdf8ee);border-color:#ecdfc4}
+.appmono{flex:0 0 52px;height:52px;border-radius:15px;background:linear-gradient(160deg,#0e765d,#074b3d);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:.3px}
+.appcard.alt .appmono{background:linear-gradient(160deg,#c39b57,#a87f3c)}
+.appmid{flex:1;min-width:0}
+.appmid b{display:block;font-size:18px;color:var(--ink)}
+.appmid small{display:block;font-size:11.5px;color:var(--muted);margin-top:3px}
+.appmid em{display:block;font-size:11px;color:#8a9991;font-style:normal;margin-top:7px;line-height:1.6}
+.appchev{flex:0 0 auto;color:var(--brand);font-size:22px;font-weight:700;line-height:1}
+.appcard.alt .appchev{color:var(--gold)}
+.chfoot{text-align:center;color:#8a9991;font-size:10.5px;margin-top:18px}
+.topback{margin-inline-start:auto;flex:0 0 auto}
 </style></head><body><div class="wrap">
-<div class="top"><div class="mark">A II</div><div><h1>Adult Nursing II</h1><p>التدريب على الفاينل العملي</p></div></div>
-<main id="home"></main><main id="quiz" class="hide"></main><main id="result" class="hide"></main><main id="review" class="hide"></main>
+<div class="top" id="topbar"><div class="mark">A II</div><div><h1>Adult Nursing II</h1><p>التدريب على الفاينل العملي</p></div></div>
+<main id="chooser"></main>
+<main id="home" class="hide"></main><main id="quiz" class="hide"></main><main id="result" class="hide"></main><main id="review" class="hide"></main>
 <div class="foot">إعداد وتنسيق: محمد حموده · 01227907756</div>
 </div>
 <script>
@@ -117,7 +136,23 @@ const countAnswered=o=>Object.keys(o||{}).length;
 const getState=id=>store[id]&&typeof store[id]==='object'?store[id]:{};
 const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 function typeLabel(q,i){return q.type==='tf'?(['T','F'][i]||String(i+1)):LETTERS[i]||String(i+1)}
-function setView(view){home.classList.toggle('hide',view!=='home');quiz.classList.toggle('hide',view!=='quiz');res.classList.toggle('hide',view!=='result');rev.classList.toggle('hide',view!=='review')}
+function showChooser(){
+  cur=null;setView('chooser');setTop('chooser');
+  const c=document.getElementById('chooser');
+  c.innerHTML=`<div class="chhero"><div class="cheyebrow">ADULT NURSING · STUDY APP</div><h2>اختاري المادة</h2><p>كل مادة لوحدها: المراجعة والتدريب في مكان منظم.</p></div>
+  <button class="appcard" onclick="chooseApp('adult')"><span class="appmono">A II</span><span class="appmid"><b>Adult Nursing</b><small>Adult Nursing II · الفاينل العملي</small><em>5 امتحانات · 250 سؤال · الحكاية والزيتونة والأرقام</em></span><span class="appchev">›</span></button>
+  <button class="appcard alt" onclick="chooseApp('cancer')"><span class="appmono">C</span><span class="appmid"><b>Cancer</b><small>Oncology Nursing Management</small><em>النقاط · 20 True/False · 25 MCQ</em></span><span class="appchev">›</span></button>
+`;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function chooseApp(m){if(m==='cancer'){setTop('cancer');openCancer('points')}else{setTop('adult');renderHome()}}
+function setTop(mode){
+  const t=document.getElementById('topbar');if(!t)return;
+  if(mode==='chooser'){t.innerHTML=`<div class="mark">A II</div><div><h1>مريم حموده</h1><p>التطبيق العملي — اختاري المادة</p></div>`;return}
+  if(mode==='cancer'){t.innerHTML=`<div class="mark">C</div><div><h1>Cancer</h1><p>Oncology Nursing Management</p></div>`;return}
+  t.innerHTML=`<div class="mark">A II</div><div><h1>Adult Nursing II</h1><p>التدريب على الفاينل العملي</p></div><button class="btn ghost small topback" onclick="showChooser()">← المواد</button>`;
+}
+function setView(view){const ch=document.getElementById('chooser');if(ch)ch.classList.toggle('hide',view!=='chooser');home.classList.toggle('hide',view!=='home');quiz.classList.toggle('hide',view!=='quiz');res.classList.toggle('hide',view!=='result');rev.classList.toggle('hide',view!=='review')}
 function renderHome(){
   cur=null;setView('home');
   const totalQuestions=EXAMS.reduce((n,e)=>n+e.qs.length,0);
@@ -142,8 +177,7 @@ function renderHome(){
     return `<article class="card exam"><div class="no">${e.id}</div><div class="mid"><b>${escapeHtml(e.title)} <span class="chip">${escapeHtml(e.level)}</span></b><small>${e.qs.length} سؤال · ${m} اختيار من متعدد · ${t} صح/خطأ</small><small>${status}</small></div><div class="exam-actions">${primary}${secondary}</div></article>`;
   }).join('')}</div>
   <div class="sec">المراجعة السريعة</div>
-  <div class="card"><div class="toolbar"><button class="btn" style="flex:1" onclick="openReview('story')">الحكاية</button><button class="btn ghost" style="flex:1" onclick="openReview('quick')">الزيتونة</button><button class="btn ghost" style="flex:1" onclick="openReview('nums')">الأرقام</button></div><div class="src">شرح مرتب للموضوعات، ثم مفاتيح تمييز، ثم كل الأرقام والعلامات وبلوكات «الفرق بينهم» في مكان واحد.</div>
-    <button class="btn soft" style="width:100%;margin-top:9px" onclick="openCancer('points')">Cancer · Oncology Nursing Management</button></div>
+  <div class="card"><div class="toolbar"><button class="btn" style="flex:1" onclick="openReview('story')">الحكاية</button><button class="btn ghost" style="flex:1" onclick="openReview('quick')">الزيتونة</button><button class="btn ghost" style="flex:1" onclick="openReview('nums')">الأرقام</button></div><div class="src">شرح مرتب للموضوعات، ثم مفاتيح تمييز، ثم كل الأرقام والعلامات وبلوكات «الفرق بينهم» في مكان واحد.</div></div>
   <div class="sec">حفظ تقدمك</div>
   <div class="card"><div class="toolbar"><button class="btn soft" onclick="exportProgress()">تصدير نسخة احتياطية</button><button class="btn ghost" onclick="document.getElementById('importFile').click()">استيراد نسخة</button><button class="btn danger" onclick="clearProgress()">مسح التقدم</button><input id="importFile" type="file" accept="application/json,.json" class="hide" onchange="importProgress(this)"></div>
     <div class="notice">التقدم محفوظ على هذا الجهاز والمتصفح. استخدم النسخة الاحتياطية قبل مسح بيانات المتصفح أو الانتقال لجهاز آخر.</div>
@@ -181,7 +215,7 @@ function openReview(mode){
 function toggleNum(i){const el=$('tn'+i);if(el)el.classList.toggle('hide')}
 function revTabs(active){
   const T=(m,label,fn)=>`<button class="tab ${active===m?'on':''}" onclick="${fn}">${label}</button>`;
-  return `<div class="tabs">${T('story','الحكاية',"openReview('story')")}${T('quick','الزيتونة',"openReview('quick')")}${T('nums','الأرقام',"openReview('nums')")}${T('cancer','Cancer',"openCancer('points')")}</div>`;
+  return `<div class="tabs">${T('story','الحكاية',"openReview('story')")}${T('quick','الزيتونة',"openReview('quick')")}${T('nums','الأرقام',"openReview('nums')")}</div>`;
 }
 function openCancer(part){
   setView('review');
@@ -203,11 +237,10 @@ function openCancer(part){
       ${x.o.map((o,j)=>`<button class="opt" id="op${i}_${j}" onclick="pickMCQ(${i},${j})"><span class="okey">${'ABCD'[j]}</span><span dir="ltr">${escapeHtml(o)}</span></button>`).join('')}
       <div id="mca${i}" class="hide"><div class="en" dir="ltr">${escapeHtml(x.why)}</div><div class="arh" dir="rtl">${escapeHtml(x.why_ar)}</div></div></div></section>`).join('')}`;
   }
-  rev.innerHTML=`<div class="hdr"><div class="row"><span class="rt">Cancer · Oncology</span><button class="btn ghost small" onclick="renderHome()">الرئيسية</button></div></div>
-  ${revTabs('cancer')}
+  rev.innerHTML=`<div class="hdr"><div class="row"><span class="rt">Cancer · Oncology</span><button class="btn ghost small" onclick="showChooser()">← المواد</button></div></div>
   <div class="subchips">${sub('points','النقاط')}${sub('tf','True / False')}${sub('mcq','MCQ')}</div>
   ${body}
-  <div class="foot">Adult Nursing II · Practical Final Review</div>`;
+  <div class="foot">Cancer · Oncology Nursing Management</div>`;
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function togglePoint(i){const el=$('cp'+i);if(el)el.classList.toggle('hide')}
@@ -295,6 +328,6 @@ function importProgress(input){
   reader.onerror=()=>alert('تعذر قراءة الملف.');reader.readAsText(file);
 }
 function clearProgress(){if(!confirm('سيتم مسح تقدم الامتحانات والمحاولات المحفوظة على هذا الجهاز فقط. هل أنت متأكد؟'))return;store={};save();renderHome()}
-renderHome();
+showChooser();
 
 </script></body></html>
